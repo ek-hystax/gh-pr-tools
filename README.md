@@ -384,11 +384,12 @@ workflow status. Both appear in the default view of `todo`, `mine` and `track`.
 | ------ | -------- |
 | `Approved` | green |
 | `Review` | yellow |
+| `Merge` | cyan, like `AUTHOR` |
 | anything else | gray |
 
 Jira's own `statusCategory` would be the portable choice — three values (`new`,
 `indeterminate`, `done`) that every workflow maps onto — but it cannot tell `Approved`
-from `Review`: both are `indeterminate`, and those are exactly the two states worth
+from `Review`: both are `indeterminate`, and that is exactly the difference worth
 spotting at a glance. Matching is case-insensitive; adding another name is one more branch
 in `jiraStatusPaint`.
 

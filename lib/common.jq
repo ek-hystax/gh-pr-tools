@@ -135,15 +135,17 @@ def jiraStatusText($statuses; $key):
 
 # Colored by status name. Jira's statusCategory would be the portable choice
 # — three values every workflow maps onto — but it cannot tell "Approved"
-# from "Review": both are "indeterminate", and those are precisely the two
-# states worth distinguishing at a glance. Anything unrecognised stays dim,
-# like the header row, rather than guessing. Extending this is one more
-# branch per name.
+# from "Review": both are "indeterminate", and that is precisely the
+# difference worth seeing at a glance. "Merge" is plain cyan, the AUTHOR
+# color, with no underline since the cell is not a link. Anything
+# unrecognised stays dim, like the header row, rather than guessing.
+# Extending this is one more branch per name.
 def jiraStatusPaint($statuses; $key):
   jiraStatusText($statuses; $key) as $name
   | ($name | ascii_downcase) as $lower
   | if   $lower == "approved" then ($name | green)
     elif $lower == "review"   then ($name | yellow)
+    elif $lower == "merge"    then ($name | cyan)
     else ($name | dim)
     end;
 
